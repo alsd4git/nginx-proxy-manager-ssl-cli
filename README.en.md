@@ -30,6 +30,7 @@ See [how to regenerate it](docs/demo.md).
 ## Requirements
 
 - Node.js 20 or newer
+- npm and Git for the GitHub source installation below
 - a reachable Nginx Proxy Manager instance
 - Nginx Proxy Manager administrator credentials
 

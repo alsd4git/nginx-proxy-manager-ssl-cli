@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Lead the README installation section with a version-pinned, one-off GitHub
+  command and list its Git/npm prerequisites consistently in both languages.
+- Include canonical source, homepage, and issue-tracker links in package metadata.
+
 ## [1.0.0] - 2026-08-23
 
 ### Added

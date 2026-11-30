@@ -30,6 +30,7 @@ Consulta [le istruzioni per rigenerarla](docs/demo.md).
 ## Requisiti
 
 - Node.js 20 o successivo
+- npm e Git per l'installazione dai sorgenti GitHub descritta sotto
 - un'istanza Nginx Proxy Manager raggiungibile
 - credenziali da amministratore di Nginx Proxy Manager
 
