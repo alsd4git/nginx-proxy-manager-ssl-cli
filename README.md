@@ -18,13 +18,13 @@ Node.js 20 or newer, npm and Git are required for GitHub installation.
 Try the tagged CLI without a persistent global installation:
 
 ```sh
-npx -y github:alsd4git/nginx-proxy-manager-ssl-cli#v1.0.0 --help
+npx -y github:alsd4git/nginx-proxy-manager-ssl-cli#v1.0.1 --help
 ```
 
 For regular use, install the same tagged version globally:
 
 ```sh
-npm install -g github:alsd4git/nginx-proxy-manager-ssl-cli#v1.0.0
+npm install -g github:alsd4git/nginx-proxy-manager-ssl-cli#v1.0.1
 npm-ssl-updater --help
 ```
 

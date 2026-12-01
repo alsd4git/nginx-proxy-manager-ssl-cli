@@ -8,7 +8,7 @@ English | [Italiano](README.it.md)
 
 Inspect and update security settings for proxy hosts in
 [Nginx Proxy Manager](https://github.com/NginxProxyManager/nginx-proxy-manager).
-The package and executable retain the historical name `npm-ssl-updater`.
+The npm package is `@alsdd/nginx-proxy-manager-cli`; the executable remains `npm-ssl-updater`.
 
 Start with a read-only inventory, preview proposed changes, then apply them
 interactively or with `--yes`:
@@ -41,13 +41,13 @@ For versions listed on [npm](https://www.npmjs.com/package/@alsdd/nginx-proxy-ma
 Run a tagged version directly from GitHub without cloning the repository:
 
 ```bash
-npx -y github:alsd4git/nginx-proxy-manager-ssl-cli#v1.0.0 --help
+npx -y github:alsd4git/nginx-proxy-manager-ssl-cli#v1.0.1 --help
 ```
 
 Or install that tagged version globally:
 
 ```bash
-npm install -g github:alsd4git/nginx-proxy-manager-ssl-cli#v1.0.0
+npm install -g github:alsd4git/nginx-proxy-manager-ssl-cli#v1.0.1
 npm-ssl-updater --help
 ```
 
@@ -55,10 +55,10 @@ GitHub Releases also contain the exact `npm pack` tarball for each version. This
 is useful when you want to install the published release artifact itself:
 
 ```bash
-npm install -g https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/releases/download/v1.0.0/npm-ssl-updater-1.0.0.tgz
+npm install -g https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/releases/download/v1.0.1/alsdd-nginx-proxy-manager-cli-1.0.1.tgz
 ```
 
-The examples are intentionally pinned to a tag. Replace `v1.0.0` with the
+The examples are intentionally pinned to a tag. Replace `v1.0.1` with the
 version you want instead of relying on the current default branch.
 
 For development from a checkout:

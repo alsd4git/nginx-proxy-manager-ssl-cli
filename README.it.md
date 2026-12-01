@@ -41,13 +41,13 @@ Per le versioni disponibili su [npm](https://www.npmjs.com/package/@alsdd/nginx-
 Esegui direttamente una versione taggata da GitHub, senza clonare la repository:
 
 ```bash
-npx -y github:alsd4git/nginx-proxy-manager-ssl-cli#v1.0.0 --help
+npx -y github:alsd4git/nginx-proxy-manager-ssl-cli#v1.0.1 --help
 ```
 
 Oppure installa globalmente la stessa versione:
 
 ```bash
-npm install -g github:alsd4git/nginx-proxy-manager-ssl-cli#v1.0.0
+npm install -g github:alsd4git/nginx-proxy-manager-ssl-cli#v1.0.1
 npm-ssl-updater --help
 ```
 
@@ -55,10 +55,10 @@ Le GitHub Release contengono anche il tarball esatto prodotto da `npm pack`,
 utile se vuoi installare direttamente l'artefatto pubblicato:
 
 ```bash
-npm install -g https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/releases/download/v1.0.0/npm-ssl-updater-1.0.0.tgz
+npm install -g https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/releases/download/v1.0.1/alsdd-nginx-proxy-manager-cli-1.0.1.tgz
 ```
 
-Gli esempi sono intenzionalmente bloccati a un tag. Sostituisci `v1.0.0` con la
+Gli esempi sono intenzionalmente bloccati a un tag. Sostituisci `v1.0.1` con la
 versione desiderata invece di affidarti al branch di default corrente.
 
 Per lo sviluppo da checkout:
