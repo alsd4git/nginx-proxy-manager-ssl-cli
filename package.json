@@ -2,6 +2,14 @@
   "name": "npm-ssl-updater",
   "version": "1.0.0",
   "description": "CLI to harden Nginx Proxy Manager proxy hosts with Force SSL, HTTP/2, HSTS, and related options",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alsd4git/nginx-proxy-manager-ssl-cli.git"
+  },
+  "homepage": "https://github.com/alsd4git/nginx-proxy-manager-ssl-cli#readme",
+  "bugs": {
+    "url": "https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/issues"
+  },
   "main": "update_ssl.js",
   "bin": {
     "npm-ssl-updater": "./bin/update.js"

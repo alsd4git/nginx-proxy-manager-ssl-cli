@@ -12,7 +12,14 @@ The executable keeps its historical name, `npm-ssl-updater`.
 
 ## Install
 
-Node.js 20 or newer is required. Install a tagged GitHub version:
+Node.js 20 or newer, npm and Git are required for GitHub installation.
+Try the tagged CLI without a persistent global installation:
+
+```sh
+npx -y github:alsd4git/nginx-proxy-manager-ssl-cli#v1.0.0 --help
+```
+
+For regular use, install the same tagged version globally:
 
 ```sh
 npm install -g github:alsd4git/nginx-proxy-manager-ssl-cli#v1.0.0
