@@ -36,6 +36,8 @@ See [how to regenerate it](docs/demo.md).
 
 ## Installation
 
+For versions listed on [npm](https://www.npmjs.com/package/@alsdd/nginx-proxy-manager-cli), install with `npm install -g @alsdd/nginx-proxy-manager-cli` or try `npx --yes --package @alsdd/nginx-proxy-manager-cli npm-ssl-updater --help`.
+
 Run a tagged version directly from GitHub without cloning the repository:
 
 ```bash

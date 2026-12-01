@@ -7,8 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-01
+
 ### Changed
 
+- Use `@alsdd/nginx-proxy-manager-cli` as the npm distribution name. The
+  `npm-ssl-updater` command is unchanged.
 - Lead the README installation section with a version-pinned, one-off GitHub
   command and list its Git/npm prerequisites consistently in both languages.
 - Include canonical source, homepage, and issue-tracker links in package metadata.
@@ -22,5 +26,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Proxy host, certificate, access-list, and advanced-configuration helpers.
 - Automated tests across supported Node.js releases.
 
-[Unreleased]: https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/releases/tag/v1.0.0

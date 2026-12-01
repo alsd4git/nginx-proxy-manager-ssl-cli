@@ -8,7 +8,7 @@
 
 Controlla e aggiorna le impostazioni di sicurezza dei proxy host di
 [Nginx Proxy Manager](https://github.com/NginxProxyManager/nginx-proxy-manager).
-Il pacchetto e il comando mantengono il nome storico `npm-ssl-updater`.
+Il pacchetto npm si chiama `@alsdd/nginx-proxy-manager-cli`; il comando resta `npm-ssl-updater`.
 
 Puoi iniziare con un inventario in sola lettura, visualizzare le modifiche
 proposte e poi applicarle con conferma interattiva o con `--yes`:
@@ -35,6 +35,8 @@ Consulta [le istruzioni per rigenerarla](docs/demo.md).
 - credenziali da amministratore di Nginx Proxy Manager
 
 ## Installazione
+
+Per le versioni disponibili su [npm](https://www.npmjs.com/package/@alsdd/nginx-proxy-manager-cli), usa `npm install -g @alsdd/nginx-proxy-manager-cli` oppure `npx --yes --package @alsdd/nginx-proxy-manager-cli npm-ssl-updater --help`.
 
 Esegui direttamente una versione taggata da GitHub, senza clonare la repository:
 

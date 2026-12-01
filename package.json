@@ -1,6 +1,6 @@
 {
-  "name": "npm-ssl-updater",
-  "version": "1.0.0",
+  "name": "@alsdd/nginx-proxy-manager-cli",
+  "version": "1.0.1",
   "description": "CLI to harden Nginx Proxy Manager proxy hosts with Force SSL, HTTP/2, HSTS, and related options",
   "repository": {
     "type": "git",
@@ -42,6 +42,9 @@
   ],
   "author": "Alessandro Digilio",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=20"
   },
