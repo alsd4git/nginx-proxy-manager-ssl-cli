@@ -101,6 +101,7 @@ jobs:
       - name: Publish the verified tarball via Trusted Publishing
         run: |
           shopt -s nullglob
-          packages=(dist/*.tgz)
+          # A bare relative path with a slash can be parsed as a GitHub shorthand.
+          packages=("$PWD"/dist/*.tgz)
           test "${#packages[@]}" -eq 1
           npm publish "${packages[0]}" --access public --ignore-scripts
