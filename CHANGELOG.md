@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-10
+
+### Changed
+
+- Publish the same verified tarball to GitHub Releases and npm from the release
+  tag. npm publication uses Trusted Publishing.
+- Lead with npm installation and update the version-pinned GitHub examples.
+
 ## [1.0.1] - 2026-12-01
 
 ### Changed
@@ -26,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Proxy host, certificate, access-list, and advanced-configuration helpers.
 - Automated tests across supported Node.js releases.
 
-[Unreleased]: https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/releases/tag/v1.0.0

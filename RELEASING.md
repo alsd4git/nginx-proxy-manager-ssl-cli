@@ -11,7 +11,9 @@ to allow release tags only. In the npm package settings, add a
 - Environment: `npm`
 - Allowed action: `npm publish`
 
-No npm access token is required. Do not cut a release until this setup is complete.
+No npm access token is required. A new Trusted Publisher expires if it does not
+complete a successful publish within two days. Register it when a release is
+ready. Do not cut a release until this setup is complete.
 
 After updating the package version, lockfile, and dated changelog on `main`,
 push the matching `vX.Y.Z` tag. The release workflow validates the tag against
