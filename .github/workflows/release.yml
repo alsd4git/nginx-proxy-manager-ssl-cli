@@ -3,42 +3,104 @@ name: Release
 on:
   push:
     tags:
-      - "v*"
+      - "v*.*.*"
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-          cache: npm
+          package-manager-cache: false
       - name: Validate tag
         env:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          git merge-base --is-ancestor HEAD origin/main
           PACKAGE_VERSION="$(node -p "require('./package.json').version")"
           test "$RELEASE_TAG" = "v$PACKAGE_VERSION" || {
             echo "Tag $RELEASE_TAG does not match package version $PACKAGE_VERSION" >&2
             exit 1
           }
           grep -F "## [$PACKAGE_VERSION]" CHANGELOG.md
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm test
       - name: Build package
-        run: npm pack
+        run: npm pack --ignore-scripts
+      - name: Verify the packed registry description and README
+        shell: bash
+        run: |
+          shopt -s nullglob
+          packages=(./*.tgz)
+          test "${#packages[@]}" -eq 1
+          description="$(jq -er '.description | strings | select(test("\\S"))' package.json)"
+          tar -xOf "${packages[0]}" package/package.json |
+            jq -e --arg description "$description" '.description == $description' >/dev/null
+          tar -xOf "${packages[0]}" package/README.md | cmp - README.md
       - name: Smoke-test packed artifact
         run: |
           PACKAGE_TGZ="$(ls ./*.tgz)"
           PREFIX="$(mktemp -d)"
-          npm install --global --prefix "$PREFIX" "$PACKAGE_TGZ"
+          npm install --ignore-scripts --global --prefix "$PREFIX" "$PACKAGE_TGZ"
           cd "$PREFIX"
           "$PREFIX/bin/npm-ssl-updater" --help
+      - uses: actions/upload-artifact@v7
+        with:
+          name: npm-package
+          path: ./*.tgz
+          if-no-files-found: error
+
+  publish-github:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: npm-package
+          path: dist/
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" ./*.tgz --generate-notes --verify-tag
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.tgz --generate-notes --verify-tag
+
+  publish-npm:
+    if: github.repository == 'alsd4git/nginx-proxy-manager-ssl-cli'
+    needs: publish-github
+    runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/@alsdd/nginx-proxy-manager-cli
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: npm-package
+          path: dist/
+      - name: Publish the verified tarball via Trusted Publishing
+        run: |
+          shopt -s nullglob
+          packages=(dist/*.tgz)
+          test "${#packages[@]}" -eq 1
+          npm publish "${packages[0]}" --access public --ignore-scripts
