@@ -40,6 +40,16 @@ jobs:
       - run: npm test
       - name: Build package
         run: npm pack --ignore-scripts
+      - name: Verify the packed registry description and README
+        shell: bash
+        run: |
+          shopt -s nullglob
+          packages=(./*.tgz)
+          test "${#packages[@]}" -eq 1
+          description="$(jq -er '.description | strings | select(test("\\S"))' package.json)"
+          tar -xOf "${packages[0]}" package/package.json |
+            jq -e --arg description "$description" '.description == $description' >/dev/null
+          tar -xOf "${packages[0]}" package/README.md | cmp - README.md
       - name: Smoke-test packed artifact
         run: |
           PACKAGE_TGZ="$(ls ./*.tgz)"
