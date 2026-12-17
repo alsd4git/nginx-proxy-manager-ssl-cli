@@ -12,16 +12,28 @@ The executable keeps its historical name, `npm-ssl-updater`.
 
 ## Install
 
-Install from [npm](https://www.npmjs.com/package/@alsdd/nginx-proxy-manager-cli) with `npm install -g @alsdd/nginx-proxy-manager-cli` or try `npx --yes --package @alsdd/nginx-proxy-manager-cli npm-ssl-updater --help`.
+With Node.js 20 or newer and npm installed, use the [npm registry](https://www.npmjs.com/package/@alsdd/nginx-proxy-manager-cli):
 
-Node.js 20 or newer, npm and Git are required for GitHub installation.
-Try the tagged CLI without a persistent global installation:
+```sh
+npm install -g @alsdd/nginx-proxy-manager-cli
+npm-ssl-updater --help
+```
+
+For a one-off run:
+
+```sh
+npx --yes --package @alsdd/nginx-proxy-manager-cli npm-ssl-updater --help
+```
+
+### GitHub alternative
+
+If you prefer a specific GitHub tag, you also need Git. Try it without a persistent global installation:
 
 ```sh
 npx -y github:alsd4git/nginx-proxy-manager-ssl-cli#v1.0.3 --help
 ```
 
-For regular use, install the same tagged version globally:
+To install that tagged version globally:
 
 ```sh
 npm install -g github:alsd4git/nginx-proxy-manager-ssl-cli#v1.0.3

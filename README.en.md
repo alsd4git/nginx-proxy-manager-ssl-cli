@@ -30,13 +30,26 @@ See [how to regenerate it](docs/demo.md).
 ## Requirements
 
 - Node.js 20 or newer
-- npm and Git for the GitHub source installation below
+- npm; Git is needed only for installation from GitHub source
 - a reachable Nginx Proxy Manager instance
 - Nginx Proxy Manager administrator credentials
 
 ## Installation
 
-Install from [npm](https://www.npmjs.com/package/@alsdd/nginx-proxy-manager-cli) with `npm install -g @alsdd/nginx-proxy-manager-cli` or try `npx --yes --package @alsdd/nginx-proxy-manager-cli npm-ssl-updater --help`.
+Install from the [npm registry](https://www.npmjs.com/package/@alsdd/nginx-proxy-manager-cli):
+
+```sh
+npm install -g @alsdd/nginx-proxy-manager-cli
+npm-ssl-updater --help
+```
+
+For a one-off run:
+
+```sh
+npx --yes --package @alsdd/nginx-proxy-manager-cli npm-ssl-updater --help
+```
+
+### GitHub alternative
 
 Run a tagged version directly from GitHub without cloning the repository:
 
