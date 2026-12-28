@@ -15,6 +15,14 @@ No npm access token is required. A new Trusted Publisher expires if it does not
 complete a successful publish within two days. Register it when a release is
 ready. Do not cut a release until this setup is complete.
 
+Review the separate macOS compatibility run for the release candidate.
+One Intel runner tests Node 22, 24 and 26. Select Apple Silicon in **Run
+workflow** for ARM coverage. If a hosted Mac remains unavailable after two
+attempts, run `npm ci` and `npm test` locally on Apple Silicon for the
+affected versions and record the commit, versions and results. Investigate
+any real test failure before tagging. The publication workflow is independent
+of macOS runner capacity.
+
 After updating the package version, lockfile, and dated changelog on `main`,
 push the matching `vX.Y.Z` tag. The release workflow validates the tag against
 `main`, runs tests, and smoke-tests the packed CLI. It uploads that same
