@@ -1,0 +1,17 @@
+name: Test on Node.js
+description: Install the locked dependencies and run the CLI tests
+inputs:
+  version:
+    description: Node.js major version
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version: ${{ inputs.version }}
+        cache: npm
+    - run: npm ci
+      shell: bash
+    - run: npm test
+      shell: bash

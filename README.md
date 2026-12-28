@@ -7,6 +7,7 @@ English | [Italiano](README.it.md)
 Inspect and update Nginx Proxy Manager proxy hosts from the command line.
 
 [![CI](https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/actions/workflows/tests.yml/badge.svg)](https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/actions/workflows/tests.yml)
+[![macOS](https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/actions/workflows/macos.yml/badge.svg)](https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/actions/workflows/macos.yml)
 [![Latest release](https://img.shields.io/github/v/release/alsd4git/nginx-proxy-manager-ssl-cli)](https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 

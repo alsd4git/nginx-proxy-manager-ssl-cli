@@ -5,6 +5,7 @@ From a source checkout, see [per-host TinyAuth](docs/tinyauth.md) and [read-only
 English | [Italiano](README.it.md)
 
 [![CI](https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/actions/workflows/tests.yml/badge.svg)](https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/actions/workflows/tests.yml)
+[![macOS](https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/actions/workflows/macos.yml/badge.svg)](https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/actions/workflows/macos.yml)
 [![Latest release](https://img.shields.io/github/v/release/alsd4git/nginx-proxy-manager-ssl-cli)](https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 

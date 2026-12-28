@@ -1,0 +1,41 @@
+name: macOS compatibility
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      apple_silicon:
+        description: Use an Apple Silicon runner instead of Intel
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-${{ github.event_name }}-${{ github.ref }}-${{ inputs.apple_silicon || false }}
+  cancel-in-progress: true
+
+jobs:
+  compatibility:
+    runs-on: ${{ inputs.apple_silicon && 'macos-latest' || 'macos-26-intel' }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        id: checkout
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/test-node
+        with:
+          version: '22'
+      - uses: ./.github/actions/test-node
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        with:
+          version: '24'
+      - uses: ./.github/actions/test-node
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        with:
+          version: '26'
