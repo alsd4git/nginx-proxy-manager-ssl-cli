@@ -99,7 +99,7 @@ program
     (value) => parsePositiveInteger(value, "--request-timeout"),
     DEFAULT_TIMEOUT_MS,
   )
-  .parse(argv);
+  .addHelpText("after", "\nCommands: tinyauth --help, audit --help (place the command first)");
 
 function parsePositiveInteger(value, optionName) {
   const parsed = Number.parseInt(value, 10);
@@ -355,6 +355,7 @@ async function requestJson(url, init, timeoutMs) {
 
   try {
     const response = await fetch(url, {
+      redirect: "error",
       ...init,
       signal: controller.signal,
       headers: {
@@ -1074,9 +1075,16 @@ async function run(rawOptions = program.opts(), environment = env) {
 }
 
 function runCli({ environment = env, loadEnv = loadEnvironment } = {}) {
+  const { parseCommand, executeCommand } = require("./lib/commands");
+  const command = parseCommand(program, argv);
   const runtimeEnvironment = loadEnv({ environment });
-
-  return run(program.opts(), runtimeEnvironment).catch((error) => {
+  const task = command
+    ? executeCommand(command, runtimeEnvironment, {
+        resolveRuntimeOptions, login, requestJson, fetchProxyHosts, updateProxyHost,
+        buildUpdatePayload, sanitizeLocation,
+      }).then(result => console.log(JSON.stringify(result)))
+    : run(program.opts(), runtimeEnvironment);
+  return task.catch((error) => {
     stderr.write(`Error: ${error.message}\n`);
     exit(1);
   });

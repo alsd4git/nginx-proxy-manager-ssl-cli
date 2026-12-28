@@ -80,4 +80,8 @@ test("npm package includes the executable and runtime files", () => {
   assert.ok(packagedFiles.includes("bin/update.js"));
   assert.ok(packagedFiles.includes("update_ssl.js"));
   assert.ok(packagedFiles.includes("package.json"));
+  for (const file of ["lib/commands.js", "lib/tinyauth.js", "lib/host-policy.js", "lib/audit.js",
+    "docs/audit.md", "docs/tinyauth.md"]) {
+    assert.ok(packagedFiles.includes(file), file);
+  }
 });

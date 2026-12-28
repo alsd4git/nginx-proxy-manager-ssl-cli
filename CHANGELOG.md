@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Preview, apply, remove and restore a TinyAuth policy for one existing NPM host.
+- Audit NPM proxy targets against a local Homepage, Docker and widget inventory.
+
+### Changed
+
+- Refuse API redirects to avoid forwarding credentials to a different endpoint.
+
 ## [1.0.3] - 2026-12-10
 
 ### Fixed
