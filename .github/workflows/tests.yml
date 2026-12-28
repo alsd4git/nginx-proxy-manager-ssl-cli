@@ -54,3 +54,18 @@ jobs:
           npm install --global --prefix "$PREFIX" "$ARTIFACT_DIR"/*.tgz
           cd "$PREFIX"
           "$PREFIX/bin/npm-ssl-updater" --help
+          "$PREFIX/bin/npm-ssl-updater" tinyauth --help
+          "$PREFIX/bin/npm-ssl-updater" audit --help
+
+  tinyauth-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Check both profiles with isolated synthetic services
+        run: bash scripts/test-tinyauth.sh

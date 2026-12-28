@@ -1,5 +1,7 @@
 # Nginx Proxy Manager SSL CLI
 
+Dal checkout, consulta [TinyAuth per singolo host](docs/tinyauth.md) e [audit in sola lettura](docs/audit.md).
+
 [English](README.md) | Italiano
 
 [![CI](https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/actions/workflows/tests.yml/badge.svg)](https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/actions/workflows/tests.yml)

@@ -16,6 +16,9 @@
   },
   "files": [
     "bin/",
+    "lib/",
+    "docs/tinyauth.md",
+    "docs/audit.md",
     "update_ssl.js",
     "README.en.md",
     "README.it.md",

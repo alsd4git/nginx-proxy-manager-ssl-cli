@@ -1,5 +1,7 @@
 # Nginx Proxy Manager CLI
 
+From a source checkout, see [per-host TinyAuth](docs/tinyauth.md) and [read-only inventory audit](docs/audit.md).
+
 English | [Italiano](README.it.md)
 
 Inspect and update Nginx Proxy Manager proxy hosts from the command line.
