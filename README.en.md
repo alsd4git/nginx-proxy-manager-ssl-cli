@@ -1,6 +1,6 @@
 # Nginx Proxy Manager SSL CLI
 
-From a source checkout, see [per-host TinyAuth](docs/tinyauth.md) and [read-only inventory audit](docs/audit.md).
+New in 1.1.0, see [per-host TinyAuth](https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/blob/v1.1.0/docs/tinyauth.md) and [read-only inventory audit](https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/blob/v1.1.0/docs/audit.md).
 
 English | [Italiano](README.it.md)
 
@@ -57,13 +57,13 @@ npx --yes --package @alsdd/nginx-proxy-manager-cli npm-ssl-updater --help
 Run a tagged version directly from GitHub without cloning the repository:
 
 ```bash
-npx -y github:alsd4git/nginx-proxy-manager-ssl-cli#v1.0.3 --help
+npx -y --allow-git=root github:alsd4git/nginx-proxy-manager-ssl-cli#v1.1.0 --help
 ```
 
 Or install that tagged version globally:
 
 ```bash
-npm install -g github:alsd4git/nginx-proxy-manager-ssl-cli#v1.0.3
+npm install -g --allow-git=root github:alsd4git/nginx-proxy-manager-ssl-cli#v1.1.0
 npm-ssl-updater --help
 ```
 
@@ -71,10 +71,10 @@ GitHub Releases also contain the exact `npm pack` tarball for each version. This
 is useful when you want to install the published release artifact itself:
 
 ```bash
-npm install -g https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/releases/download/v1.0.3/alsdd-nginx-proxy-manager-cli-1.0.3.tgz
+npm install -g https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/releases/download/v1.1.0/alsdd-nginx-proxy-manager-cli-1.1.0.tgz
 ```
 
-The examples are pinned to a tag. Replace `v1.0.3` with the
+The examples are pinned to a tag. Replace `v1.1.0` with the
 version you want instead of relying on the current default branch.
 
 For development from a checkout:
