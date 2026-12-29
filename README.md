@@ -1,6 +1,6 @@
 # Nginx Proxy Manager CLI
 
-From a source checkout, see [per-host TinyAuth](docs/tinyauth.md) and [read-only inventory audit](docs/audit.md).
+New in 1.1.0, see [per-host TinyAuth](https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/blob/v1.1.0/docs/tinyauth.md) and [read-only inventory audit](https://github.com/alsd4git/nginx-proxy-manager-ssl-cli/blob/v1.1.0/docs/audit.md).
 
 English | [Italiano](README.it.md)
 
@@ -33,13 +33,13 @@ npx --yes --package @alsdd/nginx-proxy-manager-cli npm-ssl-updater --help
 If you prefer a specific GitHub tag, you also need Git. Try it without a persistent global installation:
 
 ```sh
-npx -y github:alsd4git/nginx-proxy-manager-ssl-cli#v1.0.3 --help
+npx -y --allow-git=root github:alsd4git/nginx-proxy-manager-ssl-cli#v1.1.0 --help
 ```
 
 To install that tagged version globally:
 
 ```sh
-npm install -g github:alsd4git/nginx-proxy-manager-ssl-cli#v1.0.3
+npm install -g --allow-git=root github:alsd4git/nginx-proxy-manager-ssl-cli#v1.1.0
 npm-ssl-updater --help
 ```
 

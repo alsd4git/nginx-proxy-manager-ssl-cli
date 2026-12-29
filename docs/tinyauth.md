@@ -1,8 +1,7 @@
 # Protect one existing proxy host with TinyAuth
 
-Use this command from a checkout containing the feature until a package with
-these commands has been released. After `npm ci`, replace `npm-ssl-updater`
-with `node bin/update.js`. Put the command before connection flags. Use the
+Use version 1.1.0 or later of `@alsdd/nginx-proxy-manager-cli`.
+Put the command before connection flags. Use the
 normal NPM connection settings, preferably HTTPS, `NPM_EMAIL` and
 `--password-stdin`. Treat NPM administrator credentials and backups as secrets.
 
